@@ -233,6 +233,9 @@ class AbstractChemenvStrategy(MSONable, abc.ABC):
         self.structure_environments = structure_environments
         if not isinstance(self.structure_environments.voronoi, DetailedVoronoiContainer):
             raise TypeError('Voronoi Container not of type "DetailedVoronoiContainer"')
+        # These caches are keyed by site index and belong to the previous structure environments
+        for cache in ("_cn_map_cache", "_best_map_cache", "_maps_surfaces_cache", "_tpab_map_cache"):
+            vars(self).pop(cache, None)
         self.prepare_symmetries()
 
     # AL:  Creating SpacegroupAnalyzer is expensive. Cache by a cheap structure fingerprint and skip when unchanged.

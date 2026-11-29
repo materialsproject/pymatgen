@@ -227,6 +227,21 @@ class TestSimplestChemenvStrategy:
         assert len(neighbors) == int(ce_symbol.split(":")[1])
         assert {nb.specie.symbol for nb in neighbors} == {"O"}
 
+    def test_reuse_for_other_structure_environments(self, se_sio2):
+        # Sites 6-8 are octahedral in mp-743972 and tetrahedral Si in SiO2
+        se_other = _load_se("mp-743972")
+        strategy = SimplestChemenvStrategy(structure_environments=se_other)
+        for isite in SI_SITES:
+            assert strategy.get_site_coordination_environment(se_other.structure[isite])[0] == "O:6"
+
+        # Maps cached for the first structure environments must not be used for the second
+        strategy.set_structure_environments(se_sio2)
+        fresh = SimplestChemenvStrategy(structure_environments=se_sio2)
+        for isite in SI_SITES:
+            site = se_sio2.structure[isite]
+            assert strategy.get_site_coordination_environment(site) == fresh.get_site_coordination_environment(site)
+            assert strategy.get_site_coordination_environment(site)[0] == "T:4"
+
     def test_periodic_image(self, se_sio2):
         strategy = SimplestChemenvStrategy(structure_environments=se_sio2)
         site = se_sio2.structure[6]
