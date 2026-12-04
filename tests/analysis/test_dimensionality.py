@@ -85,6 +85,7 @@ class TestLarsenDimensionality(MatSciTest):
     def test_calculate_dimensionality_of_site(self):
         dim = calculate_dimensionality_of_site(self.tricky_structure, 0)
         assert dim == 3
+        assert type(dim) is int
 
         # test vertices returned correctly
         dim, vertices = calculate_dimensionality_of_site(self.cscl, 0, inc_vertices=True)
