@@ -235,5 +235,5 @@ def lint(ctx: Context) -> None:
     Args:
         ctx (invoke.Context): The context object.
     """
-    for cmd in ("ruff", "mypy", "ruff format"):
-        ctx.run(f"{cmd} pymatgen")
+    for cmd in ("ruff check .", "uv run --isolated --locked ty check", "ruff format --check ."):
+        ctx.run(cmd)

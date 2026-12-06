@@ -25,13 +25,15 @@ jobs:
           cache-dependency-glob: "uv.lock"
 
       - name: Install dependencies
-        run: |
-          uv sync --upgrade
+        run: uv sync --locked
 
       - name: ruff
         run: |
           uv run ruff check .
           uv run ruff format --check .
+
+      - name: ty
+        run: uv run --locked ty check --output-format github
 
       - name: pyright
         run: uv run pyright src

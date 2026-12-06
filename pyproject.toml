@@ -257,17 +257,14 @@ exclude_also = [
     "show_plot",
 ]
 
-[tool.mypy]
-mypy_path = "src"
-ignore_missing_imports = true
-namespace_packages = true
-no_implicit_optional = false
-disable_error_code = ["annotation-unchecked", "override", "operator", "attr-defined", "union-attr", "call-overload", "index"]
-exclude = ['src/pymatgen/analysis', 'src/pymatgen/io/cp2k', 'src/pymatgen/io/lammps']
+[tool.ty]
+# Track existing diagnostics without silencing these rules for new code.
+baseline = "ty-baseline.json"
 
-[[tool.mypy.overrides]]
-module = ["requests.*", "tabulate.*", "monty.*", "matplotlib.*"]
-ignore_missing_imports = true
+[tool.ty.src]
+include = ["src"]
+# Preserve the previous check's scope. CP2K and LAMMPS now live in pymatgen-core.
+exclude = ["src/pymatgen/analysis"]
 
 [tool.codespell]
 # TODO: un-ignore "ist/nd/ot/ontop/CoO" once support file-level ignore with pattern
@@ -309,9 +306,10 @@ test = [
     "pytest-xdist>=3.0.0"
 ]
 lint = [
-    "mypy>=1.15.0",
     "pyright>=1.1.398",
     "ruff>=0.11.3",
+    # The diagnostic baseline format is still in preview.
+    "ty==1.2.0",
 ]
 docs = [
   "sphinx>=8.1.3",

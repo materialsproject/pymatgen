@@ -2,7 +2,7 @@ exclude: ^(docs|test-files|tasks.py)
 
 ci:
   autoupdate_schedule: monthly
-  skip: [mypy, pyright]
+  skip: [ty, pyright]
   autofix_commit_msg: pre-commit auto-fixes
   autoupdate_commit_msg: pre-commit autoupdate
 
@@ -21,12 +21,15 @@ repos:
       - id: end-of-file-fixer
       - id: trailing-whitespace
 
-  - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v2.3.0
+  - repo: local
     hooks:
-      - id: mypy
-        entry: mypy -p pymatgen
+      - id: ty
+        name: ty
+        # Keep optional packages in the local .venv out of the CI baseline check.
+        entry: uv run --isolated --locked ty check
+        language: system
         pass_filenames: false
+        files: ^(src/.*\.(pyi?|pyx)|pyproject\.toml|uv\.lock|ty-baseline\.json)$
 
   - repo: https://github.com/codespell-project/codespell
     rev: v2.4.3

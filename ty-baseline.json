@@ -1,0 +1,667 @@
+{
+  "version": 0,
+  "files": {
+    "src/pymatgen/apps/battery/analyzer.py": [
+      {
+        "rule": "unsupported-operator",
+        "startColumn": 12,
+        "endColumn": 48,
+        "lineCount": 1
+      }
+    ],
+    "src/pymatgen/apps/battery/conversion_battery.py": [
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 12,
+        "endColumn": 33,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-attribute",
+        "startColumn": 18,
+        "endColumn": 26,
+        "lineCount": 1
+      }
+    ],
+    "src/pymatgen/apps/battery/insertion_battery.py": [
+      {
+        "rule": "missing-attribute",
+        "startColumn": 37,
+        "endColumn": 51,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-subscriptable",
+        "startColumn": 15,
+        "endColumn": 37,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-subscriptable",
+        "startColumn": 15,
+        "endColumn": 38,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-attribute",
+        "startColumn": 27,
+        "endColumn": 44,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-subscriptable",
+        "startColumn": 67,
+        "endColumn": 74,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 67,
+        "endColumn": 87,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-attribute",
+        "startColumn": 30,
+        "endColumn": 50,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-subscriptable",
+        "startColumn": 73,
+        "endColumn": 80,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 73,
+        "endColumn": 96,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-attribute",
+        "startColumn": 8,
+        "endColumn": 29,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-attribute",
+        "startColumn": 8,
+        "endColumn": 32,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-attribute",
+        "startColumn": 8,
+        "endColumn": 25,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-attribute",
+        "startColumn": 8,
+        "endColumn": 28,
+        "lineCount": 1
+      }
+    ],
+    "src/pymatgen/apps/battery/plotter.py": [
+      {
+        "rule": "invalid-parameter-default",
+        "startColumn": 8,
+        "endColumn": 27,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-explicit-return",
+        "startColumn": 15,
+        "endColumn": 18,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 8,
+        "endColumn": 51,
+        "lineCount": 1
+      }
+    ],
+    "src/pymatgen/apps/borg/hive.py": [
+      {
+        "rule": "lost-keyword-for-regular-parameter",
+        "startColumn": 8,
+        "endColumn": 51,
+        "lineCount": 1
+      },
+      {
+        "rule": "lost-keyword-for-regular-parameter",
+        "startColumn": 8,
+        "endColumn": 51,
+        "lineCount": 1
+      }
+    ],
+    "src/pymatgen/cli/feff_plot_cross_section.py": [
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 18,
+        "endColumn": 43,
+        "lineCount": 1
+      }
+    ],
+    "src/pymatgen/cli/pmg.py": [
+      {
+        "rule": "import-not-found",
+        "startColumn": 15,
+        "endColumn": 26,
+        "lineCount": 1
+      }
+    ],
+    "src/pymatgen/cli/pmg_config.py": [
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 25,
+        "endColumn": 45,
+        "lineCount": 1
+      }
+    ],
+    "src/pymatgen/cli/pmg_plot.py": [
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 15,
+        "endColumn": 24,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 12,
+        "endColumn": 23,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 12,
+        "endColumn": 20,
+        "lineCount": 1
+      }
+    ],
+    "src/pymatgen/ext/matproj.py": [
+      {
+        "rule": "invalid-assignment",
+        "startColumn": 8,
+        "endColumn": 28,
+        "lineCount": 1
+      }
+    ],
+    "src/pymatgen/ext/optimade.py": [
+      {
+        "rule": "invalid-attribute-access",
+        "startColumn": 8,
+        "endColumn": 20,
+        "lineCount": 1
+      }
+    ],
+    "src/pymatgen/vis/plotters.py": [
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 22,
+        "endColumn": 47,
+        "lineCount": 1
+      }
+    ],
+    "src/pymatgen/vis/structure_vtk.py": [
+      {
+        "rule": "import-not-found",
+        "startColumn": 11,
+        "endColumn": 41,
+        "lineCount": 1
+      },
+      {
+        "rule": "import-not-found",
+        "startColumn": 9,
+        "endColumn": 33,
+        "lineCount": 1
+      },
+      {
+        "rule": "import-not-found",
+        "startColumn": 9,
+        "endColumn": 38,
+        "lineCount": 1
+      },
+      {
+        "rule": "import-not-found",
+        "startColumn": 9,
+        "endColumn": 34,
+        "lineCount": 1
+      },
+      {
+        "rule": "import-not-found",
+        "startColumn": 9,
+        "endColumn": 36,
+        "lineCount": 1
+      },
+      {
+        "rule": "import-not-found",
+        "startColumn": 9,
+        "endColumn": 37,
+        "lineCount": 1
+      },
+      {
+        "rule": "import-not-found",
+        "startColumn": 9,
+        "endColumn": 39,
+        "lineCount": 1
+      },
+      {
+        "rule": "import-not-found",
+        "startColumn": 9,
+        "endColumn": 30,
+        "lineCount": 1
+      },
+      {
+        "rule": "import-not-found",
+        "startColumn": 9,
+        "endColumn": 36,
+        "lineCount": 1
+      },
+      {
+        "rule": "import-not-found",
+        "startColumn": 9,
+        "endColumn": 40,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 13,
+        "endColumn": 24,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 12,
+        "endColumn": 26,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 15,
+        "endColumn": 28,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 19,
+        "endColumn": 32,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 23,
+        "endColumn": 40,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 20,
+        "endColumn": 47,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 17,
+        "endColumn": 31,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 23,
+        "endColumn": 44,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 30,
+        "endColumn": 45,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 29,
+        "endColumn": 41,
+        "lineCount": 1
+      },
+      {
+        "rule": "unknown-argument",
+        "startColumn": 51,
+        "endColumn": 64,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 42,
+        "endColumn": 51,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 42,
+        "endColumn": 46,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 17,
+        "endColumn": 31,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 49,
+        "endColumn": 53,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 28,
+        "endColumn": 39,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 26,
+        "endColumn": 40,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 25,
+        "endColumn": 46,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 37,
+        "endColumn": 58,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 16,
+        "endColumn": 26,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 17,
+        "endColumn": 34,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 17,
+        "endColumn": 36,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 17,
+        "endColumn": 32,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 17,
+        "endColumn": 36,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 19,
+        "endColumn": 32,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 17,
+        "endColumn": 32,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 17,
+        "endColumn": 36,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 8,
+        "endColumn": 25,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 34,
+        "endColumn": 42,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 17,
+        "endColumn": 36,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 32,
+        "endColumn": 37,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 20,
+        "endColumn": 37,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 27,
+        "endColumn": 46,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 12,
+        "endColumn": 29,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 17,
+        "endColumn": 36,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 87,
+        "endColumn": 92,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 12,
+        "endColumn": 29,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 12,
+        "endColumn": 29,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 12,
+        "endColumn": 29,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 17,
+        "endColumn": 28,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 16,
+        "endColumn": 30,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 19,
+        "endColumn": 32,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 17,
+        "endColumn": 36,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 8,
+        "endColumn": 25,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 17,
+        "endColumn": 28,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 16,
+        "endColumn": 30,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 17,
+        "endColumn": 39,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 19,
+        "endColumn": 32,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 15,
+        "endColumn": 30,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 17,
+        "endColumn": 36,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 17,
+        "endColumn": 32,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 17,
+        "endColumn": 32,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 17,
+        "endColumn": 32,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 17,
+        "endColumn": 36,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 19,
+        "endColumn": 32,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 33,
+        "endColumn": 45,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 30,
+        "endColumn": 42,
+        "lineCount": 1
+      },
+      {
+        "rule": "invalid-argument-type",
+        "startColumn": 42,
+        "endColumn": 64,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-subscriptable",
+        "startColumn": 19,
+        "endColumn": 51,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-subscriptable",
+        "startColumn": 19,
+        "endColumn": 51,
+        "lineCount": 1
+      },
+      {
+        "rule": "missing-union-attribute",
+        "startColumn": 20,
+        "endColumn": 50,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 34,
+        "endColumn": 49,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 33,
+        "endColumn": 45,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 31,
+        "endColumn": 46,
+        "lineCount": 1
+      },
+      {
+        "rule": "not-callable",
+        "startColumn": 30,
+        "endColumn": 42,
+        "lineCount": 1
+      },
+      {
+        "rule": "lost-keyword-for-regular-parameter",
+        "startColumn": 8,
+        "endColumn": 39,
+        "lineCount": 1
+      }
+    ]
+  }
+}
