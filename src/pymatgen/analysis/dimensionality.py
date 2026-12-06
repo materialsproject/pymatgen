@@ -200,7 +200,7 @@ def calculate_dimensionality_of_site(bonded_structure, site_index, inc_vertices=
         if len(vertices) == 1:
             return 0
         vertices = np.array(list(vertices))
-        return np.linalg.matrix_rank(vertices[1:] - vertices[0])
+        return int(np.linalg.matrix_rank(vertices[1:] - vertices[0]))
 
     def rank_increase(seen, candidate):
         rank0 = len(seen) - 1
