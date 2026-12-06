@@ -9,6 +9,11 @@ this one; it has its own `AGENTS.md`). Ecosystem docs are built from this repo
 
 - `uv`-managed: `uv sync`, `uv run pytest tests`,
   `uv run ruff check . && uv run ruff format --check .`
+- Type check with `uv run --isolated --locked ty check` (or use `uv run invoke lint`
+  to run it alongside Ruff). ty checks `src/`, excluding `src/pymatgen/analysis`
+  as before. The isolated environment keeps local extras from changing diagnostics.
+  Fix new issues rather than adding them to `ty-baseline.json`; after resolving
+  existing issues, refresh it with `uv run --isolated --locked ty check --update-baseline`.
 - Release and changelog helpers are pyinvoke tasks in `tasks.py`
   (`update-changelog`, `make-doc`, `release`, `release-github`).
   Admin procedure: `ADMIN.md`.
