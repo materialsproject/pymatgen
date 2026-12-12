@@ -6,6 +6,7 @@ import numpy as np
 import pytest
 from pytest import approx
 
+from pymatgen.analysis.diffraction.core import get_unique_families
 from pymatgen.analysis.diffraction.xrd import XRDCalculator
 from pymatgen.core.lattice import Lattice
 from pymatgen.core.periodic_table import Species
@@ -268,3 +269,32 @@ class TestXRDCalculator(MatSciTest):
         msg = "U11_cif, ..., U12_cif must be set on every site, missing_sites=[2]"
         with pytest.raises(ValueError, match=re.escape(msg)):
             XRDCalculator().get_pattern(struct)
+
+
+def test_get_unique_families():
+    assert get_unique_families([]) == {}
+
+    # 3-tuple cubic families: grouping by sorted |hkl|, representative max, and insertion order
+    hkls_3d = [
+        (0, -1, 2),
+        (2, 0, -1),
+        (-2, 1, 0),
+        (0, 0, -1),
+        (1, 0, 0),
+        (0, 1, 0),
+        (1, 1, 0),
+        (-1, 0, 1),
+    ]
+    result = get_unique_families(hkls_3d)
+    assert result == {(2, 0, -1): 3, (1, 0, 0): 3, (1, 1, 0): 2}
+    assert list(result) == [(2, 0, -1), (1, 0, 0), (1, 1, 0)]
+
+    # 4-tuple hexagonal Miller-Bravais indices (h, k, i, l)
+    hkls_4d = [
+        (-1, 0, 1, 2),
+        (1, -1, 0, -2),
+        (0, 1, -1, 2),
+        (0, 0, 0, -2),
+        (0, 0, 0, 2),
+    ]
+    assert get_unique_families(hkls_4d) == {(1, -1, 0, -2): 3, (0, 0, 0, 2): 2}
