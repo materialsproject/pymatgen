@@ -69,7 +69,7 @@ def get_avg_mom_inertia(mol):
             inertia_tensor[jj, ii] += -wt * c[jj] * c[ii]
 
     # atomic mass unit * angstrom^2 to kg m^2
-    inertia_eigen_vals = np.linalg.eig(inertia_tensor)[0] * amu_to_kg * 1e-20
+    inertia_eigen_vals = np.linalg.eigvalsh(inertia_tensor) * amu_to_kg * 1e-20
 
     iav = np.mean(inertia_eigen_vals)
 
@@ -202,7 +202,7 @@ class QuasiRRHO:
         mass *= amu_to_kg
 
         # Calculate vibrational temperatures
-        vib_temps = [freq * light_speed * h_plank / kb for freq in frequencies if freq > 0]
+        real_freqs = [freq for freq in frequencies if freq > 0]  # [cm^-1]
 
         # Translational component of entropy and energy
         qt = (2 * np.pi * mass * kb * self.temp / (h_plank * h_plank)) ** (3 / 2) * kb * self.temp / self.press
@@ -239,16 +239,19 @@ class QuasiRRHO:
         # Vibrational component of Entropy and Energy
         ev = sv_quasiRRHO = sv = 0
 
-        for vt in vib_temps:
+        for freq in real_freqs:
+            vt = freq * light_speed * h_plank / kb  # vibrational temperature [K]
             with np.errstate(over="ignore"):
                 ev += vt * (1 / 2 + 1 / (np.exp(vt / self.temp) - 1))
                 sv_temp = vt / (self.temp * (np.exp(vt / self.temp) - 1)) - np.log(1 - np.exp(-vt / self.temp))
             sv += sv_temp
 
-            mu = h_plank / (8 * np.pi**2 * vt * light_speed)
+            # Grimme's free-rotor moment of inertia and damping function take the
+            # frequency itself (eqs. 4 and 8), not the vibrational temperature
+            mu = h_plank / (8 * np.pi**2 * freq * light_speed)
             mu_prime = mu * Bav / (mu + Bav)
             s_rotor = 1 / 2 + np.log(np.sqrt(8 * np.pi**3 * mu_prime * kb * self.temp / h_plank**2))
-            weight = 1 / (1 + (self.v0 / vt) ** 4)
+            weight = 1 / (1 + (self.v0 / freq) ** 4)
             sv_quasiRRHO += weight * sv_temp + (1 - weight) * s_rotor
 
         sv_quasiRRHO *= ideal_gas_const

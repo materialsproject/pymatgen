@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import numpy as np
+import scipy.constants as const
 from numpy.testing import assert_allclose
 from pytest import approx
 
@@ -27,8 +29,9 @@ class TestQuasiRRHO:
         correct_g = -884.776886
         correct_stot = 141.584080
         qrrho = QuasiRRHO.from_gaussian_output(self.gout)
-        assert correct_stot == approx(qrrho.entropy_quasiRRHO, rel=0.1), "Incorrect total entropy"
-        assert correct_g == approx(qrrho.free_energy_quasiRRHO), "Incorrect Quasi-RRHO free energy"
+        assert correct_stot == approx(qrrho.entropy_quasiRRHO, abs=1e-2), "Incorrect total entropy"
+        assert correct_g == approx(qrrho.free_energy_quasiRRHO, abs=1e-5), "Incorrect Quasi-RRHO free energy"
+        assert isinstance(qrrho.free_energy_quasiRRHO, float)
 
     def test_qrrho_qchem(self):
         """
@@ -36,13 +39,13 @@ class TestQuasiRRHO:
         the version of QuasiRRHO that worked for Gaussian.
         initial run.
         """
-        correct_g = -428.60768184222934
-        correct_stot = 103.41012732045324
+        correct_g = -428.6076869155551
+        correct_stot = 103.42339168569974
         # HO total entropy from QChem = 106.521
 
         qrrho = QuasiRRHO.from_qc_output(self.qout)
-        assert correct_stot == approx(qrrho.entropy_quasiRRHO, rel=0.1), "Incorrect total entropy"
-        assert correct_g == approx(qrrho.free_energy_quasiRRHO), "Incorrect Quasi-RRHO free energy"
+        assert correct_stot == approx(qrrho.entropy_quasiRRHO, abs=1e-4), "Incorrect total entropy"
+        assert correct_g == approx(qrrho.free_energy_quasiRRHO, abs=1e-8), "Incorrect Quasi-RRHO free energy"
 
     def test_rrho_manual(self):
         """
@@ -71,6 +74,26 @@ class TestQuasiRRHO:
             f"Incorrect harmonic oscillator free energy, {correct_g_ho} != {qrrho.free_energy_ho}"
         )
         assert correct_g_qrrho == approx(qrrho.free_energy_quasiRRHO), "Incorrect  Quasi-RRHO free energy"
+
+    def test_low_frequency_mode_entropy(self):
+        """A single soft mode must follow Grimme's eqs. 2-4 and 7-8 with the
+        frequency (not the vibrational temperature) in mu and the damping function.
+        """
+        mol = self.gout.final_structure
+        temp, v0 = 298.15, 100
+        b_av, _ = get_avg_mom_inertia(mol)
+        ref = QuasiRRHO(mol=mol, energy=0, frequencies=[], mult=1, temp=temp, v0=v0)
+        for freq in (20.0, 50.0, 100.0):
+            x = const.h * const.c * 100 * freq / (const.k * temp)
+            s_vib = x / np.expm1(x) - np.log(-np.expm1(-x))
+            mu = const.h / (8 * np.pi**2 * freq * const.c * 100)
+            mu_prime = mu * b_av / (mu + b_av)
+            s_rot = 0.5 + 0.5 * np.log(8 * np.pi**3 * mu_prime * const.k * temp / const.h**2)
+            weight = 1 / (1 + (v0 / freq) ** 4)
+            expected = const.R / const.calorie * (weight * s_vib + (1 - weight) * s_rot)
+
+            qrrho = QuasiRRHO(mol=mol, energy=0, frequencies=[freq], mult=1, temp=temp, v0=v0)
+            assert qrrho.entropy_quasiRRHO - ref.entropy_quasiRRHO == approx(expected, rel=1e-3)
 
     def test_extreme_temperature_and_pressure(self):
         qrrho = QuasiRRHO.from_gaussian_output(self.gout, temp=0.1, press=1e9)
