@@ -75,13 +75,13 @@ def parse_dielectric_data(data):
 
     Args:
         data (list): length N list of dielectric data. Each entry should be
-            a list of ``[xx, yy, zz, xy , xz, yz ]`` dielectric tensor elements.
+            a list of ``[xx, yy, zz, xy, yz, xz]`` dielectric tensor elements.
 
     Returns:
         np.ndarray: a Nx3 numpy array. Each row contains the eigenvalues
             for the corresponding row in `data`.
     """
-    return np.array([np.linalg.eig(to_matrix(*eps))[0] for eps in data])
+    return np.array([np.linalg.eigvalsh(to_matrix(*eps)) for eps in data])
 
 
 def absorption_coefficient(dielectric):
@@ -93,8 +93,8 @@ def absorption_coefficient(dielectric):
         dielectric (list): A list containing the dielectric response function
             in the pymatgen vasprun format.
             - element 0: list of energies
-            - element 1: real dielectric tensors, in ``[xx, yy, zz, xy, xz, yz]`` format.
-            - element 2: imaginary dielectric tensors, in ``[xx, yy, zz, xy, xz, yz]`` format.
+            - element 1: real dielectric tensors, in ``[xx, yy, zz, xy, yz, xz]`` format.
+            - element 2: imaginary dielectric tensors, in ``[xx, yy, zz, xy, yz, xz]`` format.
 
     Returns:
         np.ndarray: absorption coefficient using eV as frequency units (cm^-1).
