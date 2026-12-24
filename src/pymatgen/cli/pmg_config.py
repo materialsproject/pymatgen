@@ -132,6 +132,8 @@ def setup_potcars(potcar_dirs: list[str]) -> None:
             "potpaw_PBE.54": "PBE_54",
             "potpaw_PBE_64": "PBE_64",
             "potpaw_PBE.64": "PBE_64",
+            "potpaw_PBE_MP": "PBE_MP",
+            "potpaw_PBE.MP": "PBE_MP",
             "potpaw_LDA": "LDA",
             "potpaw_LDA.52": "LDA_52",
             "potpaw_LDA_52": "LDA_52",

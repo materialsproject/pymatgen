@@ -116,7 +116,12 @@ def test_config_requires_an_action(capsys):
 def test_setup_potcars(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
     psp_dir = tmp_path / "psp_in"
-    for functional_dir, element in (("potpaw_PBE", "Fe"), ("potpaw_PBE", "Osmium"), ("potpaw_LDA.54", "Li_sv")):
+    for functional_dir, element in (
+        ("potpaw_PBE", "Fe"),
+        ("potpaw_PBE", "Osmium"),
+        ("potpaw_PBE.MP", "Li_sv"),
+        ("potpaw_LDA.54", "Li_sv"),
+    ):
         (psp_dir / functional_dir / element).mkdir(parents=True)
         (psp_dir / functional_dir / element / "POTCAR").write_text(f"fake {element}\n", encoding="utf-8")
     # Compressed source POTCARs are decompressed before being renamed and re-gzipped.
@@ -133,6 +138,7 @@ def test_setup_potcars(tmp_path, monkeypatch, capsys):
         out_dir / "POT_GGA_PAW_PBE" / "POTCAR.Fe.gz": "fake Fe\n",
         out_dir / "POT_GGA_PAW_PBE" / "POTCAR.Os.gz": "fake Osmium\n",
         out_dir / "POT_GGA_PAW_PBE" / "POTCAR.P.gz": "fake P\n",
+        out_dir / "POT_GGA_PAW_PBE_MP" / "POTCAR.Li_sv.gz": "fake Li_sv\n",
         out_dir / "POT_LDA_PAW_54" / "POTCAR.Li_sv.gz": "fake Li_sv\n",
     }
     assert sorted(out_dir.rglob("*")) == sorted({*expected, *(path.parent for path in expected)})

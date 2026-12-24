@@ -143,6 +143,7 @@ In practice, this entire process might look something like the following:
 ```bash
 pmg config -p /path/to/pseudos/potcar_PBE.54 /path/to/pseudos/pmg_potcars
 pmg config -p /path/to/pseudos/potcar_LDA.54 /path/to/pseudos/pmg_potcars
+pmg config -p /path/to/pseudos/potpaw_PBE.MP /path/to/pseudos/pmg_potcars
 pmg config --add PMG_VASP_PSP_DIR /path/to/pseudos/pmg_potcars
 ```
 
@@ -154,7 +155,9 @@ pmg config --add PMG_DEFAULT_FUNCTIONAL PBE_52
 
 For additional options, run the help command to see the full list of choices.
 
-**Note:** The Materials Project currently uses older versions of the VASP pseudopotentials for maximum compatibility with historical data, rather than the current 52/54 pseudopotentials. This setting can be overridden by the user if desired. As such, current versions of pymatgen will check the hashes of your pseudopotentials when constructing input sets to ensure the correct, compatible pseudopotential sets are used so that total energies can be compared to those in the Materials Project database. If you use any functional other than PBE, note that you should not be combining results from these other functionals with Materials Project data. For up-to-date information on this, please consult the Materials Project documentation.
+To reproduce Materials Project GGA and GGA+U calculations, use the `potpaw_PBE.MP` set from the VASP portal. It is stored in `<MY_PSP>/POT_GGA_PAW_PBE_MP` and is available in Pymatgen as the `PBE_MP` functional.
+
+**Note:** The Materials Project currently uses older versions of the VASP pseudopotentials for maximum compatibility with historical data, rather than the current 52/54 pseudopotentials. This setting can be overridden by the user if desired. As such, current versions of pymatgen will check the hashes of your pseudopotentials when constructing input sets to ensure the correct, compatible pseudopotential sets are used so that total energies can be compared to those in the Materials Project database. If you use any functional other than PBE_MP, note that you should not be combining results from these other functionals with Materials Project data. For up-to-date information on this, please consult the Materials Project documentation.
 
 ## Contributing to `pymatgen`
 
