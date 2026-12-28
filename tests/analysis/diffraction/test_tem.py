@@ -130,7 +130,7 @@ class TestTEMCalculator(MatSciTest):
         angles = tem_calc.bragg_angles(spacings)
         x_ray = tem_calc.x_ray_factors(cubic, angles)
         assert x_ray["Cs"][-10, 3, 0] == approx(14.42250869579648)
-        assert x_ray["Cl"][-10, 3, 0] == approx(2.7804915737999103)
+        assert x_ray["Cl"][-10, 3, 0] == approx(3.01257322294642)
 
     def test_electron_scattering_factors(self):
         # Test the electron atomic scattering factor, values approximate with
@@ -149,9 +149,9 @@ class TestTEMCalculator(MatSciTest):
         el_scatt = tem_calc.electron_scattering_factors(cubic, angles)
         el_scatt_nacl = tem_calc.electron_scattering_factors(nacl, angles_nacl)
         assert el_scatt["Cs"][2, 1, 3] == approx(2.848, rel=1e-3)
-        assert el_scatt["Cl"][2, 1, 3] == approx(1.1305, rel=1e-3)
+        assert el_scatt["Cl"][2, 1, 3] == approx(1.1207, rel=1e-3)
         assert el_scatt_nacl["Na"][4, 2, 0] == approx(0.8352, rel=1e-3)
-        assert el_scatt_nacl["Cl"][4, 2, 0] == approx(1.3673, rel=1e-3)
+        assert el_scatt_nacl["Cl"][4, 2, 0] == approx(1.3589, rel=1e-3)
 
     def test_cell_scattering_factors(self):
         # Test that fcc structure gives 0 intensity for mixed even, odd hkl.

@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from pytest import approx
 
-from pymatgen.analysis.diffraction.xrd import XRDCalculator
+from pymatgen.analysis.diffraction.xrd import ATOMIC_SCATTERING_PARAMS, XRDCalculator
 from pymatgen.core.lattice import Lattice
 from pymatgen.core.periodic_table import Species
 from pymatgen.core.structure import Structure
@@ -28,6 +28,14 @@ class TestXRDCalculator(MatSciTest):
         with pytest.raises(TypeError, match="must be either float, int or str"):
             XRDCalculator(wavelength)
 
+    def test_scattering_params_tin_chlorine(self):
+        # x-ray factors at sin(theta)/lambda = 0.4 from International Tables (1992)
+        for symbol, z, expected in (("Sn", 50, 30.015), ("Cl", 17, 8.179)):
+            coeffs = np.array(ATOMIC_SCATTERING_PARAMS[symbol])
+            s2 = 0.4**2
+            factor = z - 41.78214 * s2 * np.sum(coeffs[:, 0] * np.exp(-coeffs[:, 1] * s2))
+            assert factor == approx(expected, rel=5e-3)
+
     def test_get_pattern(self):
         struct = self.get_structure("CsCl")
         xrd_calc = XRDCalculator()
@@ -35,7 +43,7 @@ class TestXRDCalculator(MatSciTest):
         assert xrd.to_json()  # Test MSONable property
         # Check the first two peaks
         assert xrd.x[0] == approx(21.107738329639844)
-        assert xrd.y[0] == approx(36.483184003748946)
+        assert xrd.y[0] == approx(36.47881946691547)
         assert xrd.hkls[0] == [{"hkl": (1, 0, 0), "multiplicity": 6}]
         assert xrd.d_hkls[0] == approx(4.2089999999999996)
         assert xrd.x[1] == approx(30.024695921112777)
