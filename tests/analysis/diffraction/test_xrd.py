@@ -8,7 +8,7 @@ from pytest import approx
 
 from pymatgen.analysis.diffraction.xrd import ATOMIC_SCATTERING_PARAMS, XRDCalculator
 from pymatgen.core.lattice import Lattice
-from pymatgen.core.periodic_table import Species
+from pymatgen.core.periodic_table import Element, Species
 from pymatgen.core.structure import Structure
 from pymatgen.phonon.thermal_displacements import ThermalDisplacementMatrices
 from pymatgen.util.testing import MatSciTest
@@ -30,11 +30,18 @@ class TestXRDCalculator(MatSciTest):
 
     def test_scattering_params_tin_chlorine(self):
         # x-ray factors at sin(theta)/lambda = 0.4 from International Tables (1992)
-        for symbol, z, expected in (("Sn", 50, 30.015), ("Cl", 17, 8.179)):
+        for symbol, expected in (("Sn", 30.015), ("Cl", 8.179)):
             coeffs = np.array(ATOMIC_SCATTERING_PARAMS[symbol])
             s2 = 0.4**2
-            factor = z - 41.78214 * s2 * np.sum(coeffs[:, 0] * np.exp(-coeffs[:, 1] * s2))
+            factor = Element(symbol).Z - 41.78214 * s2 * np.sum(coeffs[:, 0] * np.exp(-coeffs[:, 1] * s2))
             assert factor == approx(expected, rel=5e-3)
+
+    def test_tin_compound_intensity(self):
+        # relative intensity of the SnTe (420) peak
+        struct = Structure.from_spacegroup("Fm-3m", Lattice.cubic(6.327), ["Sn", "Te"], [[0, 0, 0], [0.5, 0.5, 0.5]])
+        pattern = XRDCalculator().get_pattern(struct)
+        intensity = next(y for y, hkls in zip(pattern.y, pattern.hkls, strict=True) if hkls[0]["hkl"] == (4, 2, 0))
+        assert intensity == approx(34.47, abs=0.01)
 
     def test_get_pattern(self):
         struct = self.get_structure("CsCl")
