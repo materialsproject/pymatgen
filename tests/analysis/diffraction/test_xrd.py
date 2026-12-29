@@ -6,9 +6,9 @@ import numpy as np
 import pytest
 from pytest import approx
 
-from pymatgen.analysis.diffraction.xrd import XRDCalculator
+from pymatgen.analysis.diffraction.xrd import ATOMIC_SCATTERING_PARAMS, XRDCalculator
 from pymatgen.core.lattice import Lattice
-from pymatgen.core.periodic_table import Species
+from pymatgen.core.periodic_table import Element, Species
 from pymatgen.core.structure import Structure
 from pymatgen.phonon.thermal_displacements import ThermalDisplacementMatrices
 from pymatgen.util.testing import MatSciTest
@@ -28,6 +28,31 @@ class TestXRDCalculator(MatSciTest):
         with pytest.raises(TypeError, match="must be either float, int or str"):
             XRDCalculator(wavelength)
 
+    def test_scattering_params(self):
+        # x-ray factors at sin(theta)/lambda = 0.4 from International Tables (1992)
+        for symbol, expected in (("Sn", 30.015), ("Cl", 8.179)):
+            coeffs = np.array(ATOMIC_SCATTERING_PARAMS[symbol])
+            s2 = 0.4**2
+            factor = Element(symbol).Z - 41.78214 * s2 * np.sum(coeffs[:, 0] * np.exp(-coeffs[:, 1] * s2))
+            assert factor == approx(expected, rel=5e-3)
+
+        # electron factors at the given sin(theta)/lambda from Doyle and Turner (1968), Table 2
+        for symbol, s, expected in (("F", 0, 1.801), ("Ar", 1, 0.324)):
+            coeffs = np.array(ATOMIC_SCATTERING_PARAMS[symbol])
+            factor = np.sum(coeffs[:, 0] * np.exp(-coeffs[:, 1] * s**2))
+            assert factor == approx(expected, rel=5e-3)
+
+    def test_tin_compound_intensity(self):
+        # SnTe (420) with (200) = 100, calculated outside pymatgen from the values of Doyle and Turner (1968)
+        struct = Structure.from_spacegroup("Fm-3m", Lattice.cubic(6.327), ["Sn", "Te"], [[0, 0, 0], [0.5, 0.5, 0.5]])
+        pattern = XRDCalculator().get_pattern(struct)
+        intensity = next(
+            y
+            for y, hkls in zip(pattern.y, pattern.hkls, strict=True)
+            if sorted(map(abs, hkls[0]["hkl"]), reverse=True) == [4, 2, 0]
+        )
+        assert intensity == approx(34.47, abs=0.01)
+
     def test_get_pattern(self):
         struct = self.get_structure("CsCl")
         xrd_calc = XRDCalculator()
@@ -35,7 +60,7 @@ class TestXRDCalculator(MatSciTest):
         assert xrd.to_json()  # Test MSONable property
         # Check the first two peaks
         assert xrd.x[0] == approx(21.107738329639844)
-        assert xrd.y[0] == approx(36.483184003748946)
+        assert xrd.y[0] == approx(36.47881946691547)
         assert xrd.hkls[0] == [{"hkl": (1, 0, 0), "multiplicity": 6}]
         assert xrd.d_hkls[0] == approx(4.2089999999999996)
         assert xrd.x[1] == approx(30.024695921112777)
