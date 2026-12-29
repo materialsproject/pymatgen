@@ -28,12 +28,18 @@ class TestXRDCalculator(MatSciTest):
         with pytest.raises(TypeError, match="must be either float, int or str"):
             XRDCalculator(wavelength)
 
-    def test_scattering_params_tin_chlorine(self):
+    def test_scattering_params(self):
         # x-ray factors at sin(theta)/lambda = 0.4 from International Tables (1992)
         for symbol, expected in (("Sn", 30.015), ("Cl", 8.179)):
             coeffs = np.array(ATOMIC_SCATTERING_PARAMS[symbol])
             s2 = 0.4**2
             factor = Element(symbol).Z - 41.78214 * s2 * np.sum(coeffs[:, 0] * np.exp(-coeffs[:, 1] * s2))
+            assert factor == approx(expected, rel=5e-3)
+
+        # electron factors at the given sin(theta)/lambda from Doyle and Turner (1968), Table 2
+        for symbol, s, expected in (("F", 0, 1.801), ("Ar", 1, 0.324)):
+            coeffs = np.array(ATOMIC_SCATTERING_PARAMS[symbol])
+            factor = np.sum(coeffs[:, 0] * np.exp(-coeffs[:, 1] * s**2))
             assert factor == approx(expected, rel=5e-3)
 
     def test_tin_compound_intensity(self):
