@@ -43,10 +43,14 @@ class TestXRDCalculator(MatSciTest):
             assert factor == approx(expected, rel=5e-3)
 
     def test_tin_compound_intensity(self):
-        # relative intensity of the SnTe (420) peak
+        # SnTe (420) with (200) = 100, calculated outside pymatgen from the values of Doyle and Turner (1968)
         struct = Structure.from_spacegroup("Fm-3m", Lattice.cubic(6.327), ["Sn", "Te"], [[0, 0, 0], [0.5, 0.5, 0.5]])
         pattern = XRDCalculator().get_pattern(struct)
-        intensity = next(y for y, hkls in zip(pattern.y, pattern.hkls, strict=True) if hkls[0]["hkl"] == (4, 2, 0))
+        intensity = next(
+            y
+            for y, hkls in zip(pattern.y, pattern.hkls, strict=True)
+            if sorted(map(abs, hkls[0]["hkl"]), reverse=True) == [4, 2, 0]
+        )
         assert intensity == approx(34.47, abs=0.01)
 
     def test_get_pattern(self):
