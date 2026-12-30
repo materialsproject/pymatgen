@@ -1215,8 +1215,12 @@ class MaterialsProject2020Compatibility(Compatibility):
                         # may.
                         apply_correction = False
                 else:
-                    most_electroneg = sorted_elements[-1].symbol
-                    if anion == most_electroneg:
+                    # the anion is the most electronegative element, but only when that
+                    # element is unique: with a tie, which element is picked would depend
+                    # on the order the composition stores its elements
+                    most_electroneg = sorted_elements[-1]
+                    is_unique = sum(el.X == most_electroneg.X for el in sorted_elements) == 1
+                    if is_unique and anion == most_electroneg.symbol:
                         apply_correction = True
 
                 if self.strict_anions == "require_exact":
