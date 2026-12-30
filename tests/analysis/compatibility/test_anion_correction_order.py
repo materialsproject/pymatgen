@@ -28,3 +28,5 @@ def test_anion_correction_independent_of_element_order():
     # a unique most electronegative element still receives the correction
     assert _correction(compat, {"Li": 1, "H": 1}) == approx(-0.179)
     assert _correction(compat, {"H": 1, "Li": 1}) == approx(-0.179)
+    # Si is strictly more electronegative than Ca, so CaSi keeps its Si correction
+    assert _correction(compat, {"Ca": 2, "Si": 2}) == approx(0.142)
